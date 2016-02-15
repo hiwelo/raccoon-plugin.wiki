@@ -5,6 +5,7 @@ You can find in this article all features supported by the **[Raccoon _WordPress
 1. [_WordPress_ theme namespace](#wordpress-theme-namespace)
 2. [Theme supports](#theme-supports)
 3. [Raccoon theme features](#raccoon-theme-features)
+4. [Navigations](#navigations)
 
 
 ### _WordPress_ theme namespace
@@ -75,3 +76,19 @@ In the `manifest.json` file you can easily (de-)activate these features with:
 * `"all-settings": true`: activate a new option page in the admin panel with all options from the `wp-options` table in the database.
 * `"thumbnail-in-lists": true`: add a new column in admin posts or pages lists with a thumbnail for each item
 * `"cleanup": true`: activate a serie of scripts to cleanup all _WordPress_ mess
+
+
+### Navigations
+With the **[Raccoon _WordPress_ plugin](https://github.com/hiwelo/raccoon-plugin)**, you can easily set up navigations with the manifest file.
+
+Each navigation must have a location and a readable description like in the [_WordPress_ documentation](https://codex.wordpress.org/Function_Reference/register_nav_menu).
+
+For example if you want to register two navigations (a primary navigation and a list of social networks), you have to update your manifest like:
+```json
+{
+  "navigations": {
+    "primary": "Main navigation",
+    "social": "Social links"
+  }
+}
+```
