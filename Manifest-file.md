@@ -2,7 +2,7 @@ To avoid multiple initialization functions in your Theme, **[Raccoon WordPress p
 
 In this file, you can set a lot of themes features proposed by _WordPress_.
 
-## Where to create the `manifest.json` file
+### Where to create the `manifest.json` file
 This plugin checks if a `manifest.json` file is available in the theme's root directory.
 If this file is available, it loads all asked features before the loading of your theme.
 
