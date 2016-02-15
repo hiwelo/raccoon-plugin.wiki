@@ -6,6 +6,8 @@ You can find in this article all features supported by the **[Raccoon _WordPress
 2. [Theme supports](#theme-supports)
 3. [Raccoon theme features](#raccoon-theme-features)
 4. [Navigations](#navigations)
+5. [Post Types](#post-types)
+6. [Post Status](#post-status)
 
 
 ### _WordPress_ theme namespace
@@ -92,3 +94,102 @@ For example if you want to register two navigations (a primary navigation and a 
   }
 }
 ```
+
+
+### Post Types
+
+#### Create a custom post type
+With the **[Raccoon _WordPress_ plugin](https://github.com/hiwelo/raccoon-plugin)**, you can easily set up custom post types with the manifest file.
+
+Each custom post type must have a title and an array of arguments. 
+All arguments described in the [_WordPress_ documentation](https://codex.wordpress.org/Function_Reference/register_post_type) can be used in the manifest file.
+
+For example if you want to register the same post type as the [_WordPress_ documentation](https://codex.wordpress.org/Function_Reference/register_post_type#_edit_link), you have to update your manifest like:
+```json
+{
+  "post-types": {
+    "books": {
+      "labels": {
+        "name": "Books",
+        "singular_name": "Book",
+        "menu_name": "Books",
+        "name_admin_bar": "Book",
+        "add_new": "Add New",
+        "add_new_item": "Add New Book",
+        "new_item": "New Book",
+        "edit_item": "Edit Book",
+        "view_item": "View Book",
+        "all_items": "All Books",
+        "search_items": "Search Books",
+        "parent_item_colon": "Parent Books:",
+        "not_found": "No books found.",
+        "not_found_in_trash": "No books found in Trash."
+      },
+      "description": "Description.",
+      "public": "true",
+      "publicly_queryable": "true",
+      "query_var": "true",
+      "rewrite": {
+        "slug": "book"
+      },
+      "menu_icon": "dashicons-editor-paragraph",
+      "supports": [
+        "title",
+        "editor",
+        "author",
+        "thumbnail",
+        "excerpt",
+        "custom-fields",
+        "revisions",
+        "post-formats"
+      ]
+    }
+  }
+}
+```
+Good to know, you can't declare in your manifest a custom post type called _remove_.
+
+#### Post type unregistration
+With the **[Raccoon _WordPress_ plugin](https://github.com/hiwelo/raccoon/)**, you can alse easily unregister an existing post type with your manifest file.
+
+Each existing post type, even _post_ or _pages_, can be unregister with this functionality.
+For example, if you want to unregister the `post` post type, you have to add in your manifest:
+```json
+{
+  "post-types": {
+    "remove": ["post"]
+  }
+}
+```
+
+
+### Post Status
+With the **[Raccoon _WordPress_ plugin](https://github.com/hiwelo/raccoon-plugin)**, you can easily set up custom post status with your manifest file.
+Each custom post status will be automatically added into each admin panel page inside post status selectboxes.
+
+Each custom post status can have all arguments described for the [WordPress `register_post_status()` method](https://codex.wordpress.org/Function_Reference/register_post_status).
+
+For example, if you want to register a new custom post status, you have to update your manifest like:
+```json
+{
+  "post-status": {
+    "archive": {
+      "label": "Archive",
+      "exclude_from_search": false,
+      "public": false,
+      "internal": false,
+      "protected": true,
+      "private": false,
+      "publicly_queryable": false,
+      "show_in_admin_all_list": true,
+      "show_in_admin_status_list": true,
+      "_builtin": true,
+      "label_count": [
+        "Archive <span class=\"count\">(%s)</span>",
+        "Archives <span class=\"count\">(%s)</span>"
+      ]
+    }
+  }
+}
+```
+Good to know, you can't declare in your manifest a custom post status called _remove_.
