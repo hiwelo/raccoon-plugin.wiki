@@ -8,6 +8,8 @@ You can find in this article all features supported by the **[Raccoon _WordPress
 4. [Navigations](#navigations)
 5. [Post Types](#post-types)
 6. [Post Status](#post-status)
+7. [Sidebars](#sidebars)
+8. [Widgets](#widgets)
 
 
 ### _WordPress_ theme namespace
@@ -193,3 +195,42 @@ For example, if you want to register a new custom post status, you have to updat
 }
 ```
 Good to know, you can't declare in your manifest a custom post status called _remove_.
+
+
+### Sidebars
+With the **[Raccoon _WordPress_ plugin](https://github.com/hiwelo/raccoon-plugin)**, you can easily set up sidebars with the `manifest.json` file.
+
+Each sidebar must have an array of arguments. 
+All arguments described in the [_WordPress_ documentation](https://codex.wordpress.org/Function_Reference/register_sidebar) can be used in the manifest file.
+
+For example if you want to register the same sidebar as the [_WordPress_ documentation](https://codex.wordpress.org/Function_Reference/register_sidebar), you have to update your manifest like:
+```json
+{
+  "sidebars": [
+    {
+      "name": "Sidebar name",
+      "id": "unique-sidebar-id",
+      "description": "Description.",
+      "class": "sidebarClassName",
+      "before_widget": "<li id=\"%1$s\" class=\"widget %2$s\">",
+      "after_widget": "</li>",
+      "before_title": "<h2 class=\"widget__title\">",
+      "after_title": "</h2>"
+    }
+  ]
+}
+```
+
+
+### Widgets
+With the **[Raccoon _WordPress_ plugin](https://github.com/hiwelo/raccoon-plugin)**, you can easily set up widgets with the manifest file.
+
+Each widget must consist of a specific OOP PHP Class like described in the [_WordPress_ documentation](https://codex.wordpress.org/Widgets_API).
+So, for a [widget registration](https://codex.wordpress.org/Function_Reference/register_sidebar) you just have to add the widget classname in the manifest with its complete namespace like:
+```json
+{
+  "widgets": [
+    "Hiwelo\\Raccoon\\Theme\\WidgetExample"
+  ]
+}
+```
