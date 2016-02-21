@@ -1,4 +1,4 @@
-To avoid multiple initialization functions in your Theme, **[Raccoon WordPress plugin](https://github.com/hiwelo/raccoon-plugin)** allows you to use a _JSON_ configuration file: `manifest.json`.
+To avoid multiple initialization functions in your Theme, **[Raccoon WordPress plugin](https://github.com/hiwelo/raccoon-plugin)** allows you to use a _JSON_ or a _YAML_ configuration file: the manifest.
 
 In this file, you can set a lot of themes features proposed by _WordPress_.
 
@@ -18,14 +18,16 @@ If you want to install this plugin directly in your WordPress without Composer, 
 If you want to install this plugin with _Composer_, note that this package has a specific type (`wordpress-muplugin`) for a direct installation into the `mu-plugins/` directory (like in _[Bedrock](https://roots.io/bedrock)_).
 
 
-### Where to create the `manifest.json` file
-This plugin checks if a `manifest.json` file is available in the theme's root directory.
+### Where to create the manifest file
+This plugin checks if a manifest file is available in the theme's root directory.
 If this file is available, it loads all asked features before the loading of your theme.
+
+By default, the plugin check for a `manifest.json` file.
 
 
 ### Use a different manifest filename
 If you want to use a different name for the manifest file, you have to set a constant into your `functions.php` file to indicate the custom filename.
 ```php
-// if the `manifest.json` file is renamed `raccoon.json`
-define('RACCOON_MANIFEST_FILE', 'raccoon.json');
+// by example if the `manifest.json` file is here named `raccoon.yaml`
+define('RACCOON_MANIFEST_FILE', 'raccoon.yaml');
 ```
