@@ -22,7 +22,7 @@ To define a specific namespace, you have to update `manifest.json` like that:
   "namespace": "raccoon"
 }
 ```
-If empty or undefined, the default namespace will be `raccoon`.
+If empty or undefined, the plugin check if a previous `THEME_NAMESPACE` is already defined.
 
 If you want to use this namespace in your theme's files, you just have to use the PHP constant `THEME_NAMESPACE`. If you prefer global variable usage, you can also use `global $namespace;`.
 For example :
