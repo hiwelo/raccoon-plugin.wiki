@@ -24,8 +24,13 @@ To define a specific namespace, you have to update `manifest.json` like that:
 ```
 If empty or undefined, the default namespace will be `raccoon`.
 
-If you want to use this namespace in your theme's files, you have to get the global variable `$namespace` and use it:
+If you want to use this namespace in your theme's files, you just have to use the PHP constant `THEME_NAMESPACE`. If you prefer global variable usage, you can also use `global $namespace;`.
+For example :
 ```php
+_e('Hello World!', THEME_NAMESPACE);
+
+// -- OR -- 
+
 global $namespace; // in the first lines of your current file
 _e('Hello World!', $namespace);
 ```
@@ -74,12 +79,12 @@ In the `manifest.json` file you can easily (de-)activate these features with:
 }
 ```
 
-* `"js-detection": true`: add a script in `wp_footer()` to remove HTML element's `.no-js` class if JavaScript is available 
+* `"js-detection": true`: add a vanilla-JavaScript script in `wp_footer();` and add a `.no-js` class into `body` classes to test if JavaScript is enabled (if true, `.no-js` body class is removed by the vanilla JavaScript script).
 * `"comments": false`: remove the comments feature globally for this theme
-* `"widget": false`: remove the widgets feature globally for this theme
+* `"widgets": false`: remove the widgets feature globally for this theme
 * `"all-settings": true`: activate a new option page in the admin panel with all options from the `wp-options` table in the database.
-* `"thumbnail-in-lists": true`: add a new column in admin posts or pages lists with a thumbnail for each item
 * `"cleanup": true`: activate a serie of scripts to cleanup all _WordPress_ mess
+* `"svg-upload": true`: enable SVG file upload in the _WordPress_ medias library
 
 
 ### Navigations
